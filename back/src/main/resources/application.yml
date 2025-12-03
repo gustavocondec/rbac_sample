@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rbac_demo
+    username: rbac_user
+    password: rbac_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+security:
+  jwt:
+    secret: change-me-in-prod-very-long-secret-key
+    expiration-minutes: 120
+
+app:
+  admin:
+    email: admin@example.com
+    password: admin123

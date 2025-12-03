@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:15
+    container_name: rbac_postgres
+    environment:
+      POSTGRES_DB: rbac_demo
+      POSTGRES_USER: rbac_user
+      POSTGRES_PASSWORD: rbac_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./back
+    container_name: rbac_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/rbac_demo
+      SPRING_DATASOURCE_USERNAME: rbac_user
+      SPRING_DATASOURCE_PASSWORD: rbac_password
+      SECURITY_JWT_SECRET: change-me-in-prod-very-long-secret-key
+      SECURITY_JWT_EXPIRATION_MINUTES: 120
+      APP_ADMIN_EMAIL: admin@example.com
+      APP_ADMIN_PASSWORD: admin123
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./front
+    container_name: rbac_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata: {}
