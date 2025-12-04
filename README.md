@@ -15,7 +15,7 @@ Aplicación full-stack de ejemplo con:
 docker-compose up --build
 ```
 Servicios:
-- `db`: Postgres en `localhost:5432` (`rbac_demo / rbac_user / rbac_password`).
+- `db`: Postgres en `localhost:15432` (`rbac_demo / rbac_user / rbac_password`).
 - `backend`: Spring Boot en `http://localhost:8080` (API en `/api`).
 - `frontend`: Angular (Nginx sirviendo el build) en `http://localhost:4200`.
 

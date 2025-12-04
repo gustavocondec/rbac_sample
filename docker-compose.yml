@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: rbac_user
       POSTGRES_PASSWORD: rbac_password
     ports:
-      - "5432:5432"
+      - "15432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

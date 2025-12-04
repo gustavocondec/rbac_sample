@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, catchError, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
 
 @Injectable()
@@ -15,8 +15,22 @@ export class AuthInterceptor implements HttpInterceptor {
           Authorization: `Bearer ${token}`
         }
       });
-      return next.handle(cloned);
+      return next.handle(cloned).pipe(
+        catchError(err => {
+          if (err.status === 403) {
+            window.alert('No tienes permisos suficientes para esta acción.');
+          }
+          return throwError(() => err);
+        })
+      );
     }
-    return next.handle(req);
+    return next.handle(req).pipe(
+      catchError(err => {
+        if (err.status === 403) {
+          window.alert('No tienes permisos suficientes para esta acción.');
+        }
+        return throwError(() => err);
+      })
+    );
   }
 }
