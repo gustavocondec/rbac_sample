@@ -1,0 +1,19 @@
+# Env files
+.env
+.env.*
+!.env.example
+
+# Node/Angular
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+
+# Java/Maven
+**/target
+
+# IDE / OS noise
+**/.idea
+**/.vscode
+**/.DS_Store
+**/tmp

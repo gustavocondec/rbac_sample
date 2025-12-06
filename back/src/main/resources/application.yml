@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rbac_demo
-    username: rbac_user
-    password: rbac_password
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/rbac_demo}
+    username: ${SPRING_DATASOURCE_USERNAME:rbac_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-me}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -18,10 +18,10 @@ spring:
 
 security:
   jwt:
-    secret: change-me-in-prod-very-long-secret-key
-    expiration-minutes: 120
+    secret: ${SECURITY_JWT_SECRET:change-me-in-prod-very-long-secret-key}
+    expiration-minutes: ${SECURITY_JWT_EXPIRATION_MINUTES:120}
 
 app:
   admin:
-    email: admin@example.com
-    password: admin123
+    email: ${APP_ADMIN_EMAIL:admin@example.com}
+    password: ${APP_ADMIN_PASSWORD:change-me}
